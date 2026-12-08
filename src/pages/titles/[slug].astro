@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths() {
   const watchlist = await getCollection("watchlist");
-  return watchlist.map((record) => ({ params: { slug: record.id }, props: { record } }));
+  return watchlist.map((record: { id: any; }) => ({ params: { slug: record.id }, props: { record } }));
 }
 
 const { record } = Astro.props as { record: CollectionEntry<"watchlist"> };
