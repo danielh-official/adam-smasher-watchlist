@@ -1,6 +1,6 @@
 # TODO
 
-- [ ] Cyberpunk 2077 cursor
+- [x] Cyberpunk 2077 cursor
 - [ ] Background color: match more faithfully
 - [ ] Clickable titles: detail view with rating and reviews
-- [ ] Categorize titles
+- [x] Categorize titles
