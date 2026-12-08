@@ -13,7 +13,7 @@ The page has three regions:
 - A responsive grid of anime titles. This is the only content inside `<main>`.
 - An unofficial-fan-project disclaimer in the footer.
 
-The grid draws from a local typed `watchlist` array. It currently includes the four
+The grid draws from the `watchlist` content collection (one Markdown file per title). It currently includes the four
 editorial categories in the data model—Decent, Certified Smashers,
 Mainstream Consumption, and Monitoring—and the rendered MVP groups
 titles under category headings. It does not display ratings, summaries, filters, or
@@ -25,7 +25,7 @@ record-detail pages.
 - **Tailwind CSS v4** for base tooling and utilities.
 - **Classless custom CSS** for the visual system: semantic elements and attributes only,
   with no custom class selectors.
-- **Local TypeScript data** in `src/data/watchlist.ts`; no API, database, auth, or
+- **Local Markdown data** in `src/content/watchlist/` (frontmatter fields, review as the body); no API, database, auth, or
   runtime fetches.
 - **Local development:** `npm run dev`.
 - **Verification:** `npm run build` produces a static build successfully.

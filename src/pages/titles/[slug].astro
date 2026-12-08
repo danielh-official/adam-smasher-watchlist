@@ -1,35 +1,39 @@
 ---
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { slugify, watchlist, type WatchRecord } from "../../data/watchlist";
 
-export function getStaticPaths() {
-  return watchlist.map((record) => ({ params: { slug: slugify(record.title) }, props: { record } }));
+export async function getStaticPaths() {
+  const watchlist = await getCollection("watchlist");
+  return watchlist.map((record) => ({ params: { slug: record.id }, props: { record } }));
 }
 
-const { record } = Astro.props as { record: WatchRecord };
+const { record } = Astro.props as { record: CollectionEntry<"watchlist"> };
+const { data } = record;
+const { Content } = await render(record);
+const monitoring = data.category === "Monitoring";
 const fields: [string, string | number | undefined][] = [
-  ["Category", record.category],
-  ["Status", record.status],
-  ["Rating", record.rating ? `${record.rating} / 10` : "Pending"],
-  ["Format", record.format],
-  ["Studio", record.studio],
-  ["Year", record.year],
-  ["Episodes", record.episodes],
+  ["Category", data.category],
+  ["Status", monitoring ? "Monitoring" : "Completed"],
+  ["Rating", data.rating ? `${data.rating} / 10` : "Pending"],
+  ["Format", data.format],
+  ["Studio", data.studio],
+  ["Year", data.year],
+  ["Episodes", data.episodes],
 ];
 ---
 
-<BaseLayout title={`${record.title} | Adam Smasher's Watchlist`}>
+<BaseLayout title={`${data.title} | Adam Smasher's Watchlist`}>
   <a
     class="justify-self-start tracking-[.12em] text-cyan uppercase hover:[text-shadow:0_0_8px_var(--color-cyan)]"
-    href={`/#${slugify(record.title)}`}
+    href={`/#${record.id}`}
     data-back
   >
     &lt; Back to archive
   </a>
   <h1 class="flex flex-wrap items-center gap-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)]">
-    {record.title}
-    {record.favorite && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Favorite</span>}
-    {record.classified && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Classified</span>}
+    {data.title}
+    {data.favorite && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Favorite</span>}
+    {data.category === "Certified Smashers" && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Classified</span>}
   </h1>
   <dl class="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
     {fields.filter(([, value]) => value !== undefined).map(([label, value]) => (
@@ -43,7 +47,9 @@ const fields: [string, string | number | undefined][] = [
     <h2 class="border-b border-line pb-1.5 text-[clamp(1rem,1.8vw,1.3rem)] font-bold tracking-[.12em] text-yellow uppercase">
       Review
     </h2>
-    <p class="mt-4 max-w-[65ch] text-[1.15rem] leading-normal text-paper">{record.review}</p>
+    <div class="max-w-[65ch] text-[1.15rem] leading-normal text-paper [&_p]:mt-4">
+      <Content />
+    </div>
   </section>
 </BaseLayout>
 
