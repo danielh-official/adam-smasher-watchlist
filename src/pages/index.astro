@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { categories } from "../content.config";
 
-const watchlist = (await getCollection("watchlist")).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const watchlist = (await getCollection("watchlist")).sort((a: { data: { title: string; }; }, b: { data: { title: any; }; }) => a.data.title.localeCompare(b.data.title));
 ---
 
 <BaseLayout>
@@ -13,7 +13,7 @@ const watchlist = (await getCollection("watchlist")).sort((a, b) => a.data.title
         {category}
       </h2>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-6">
-        {watchlist.filter((record) => record.data.category === category).map((record) => (
+        {watchlist.filter((record: { data: { category: string; }; }) => record.data.category === category).map((record: { id: string | null | undefined; data: { title: unknown; }; }) => (
           <a
             class="group grid min-h-30 scroll-mt-8 place-items-center border border-line bg-panel p-4 text-center hover:border-cyan hover:bg-panel-hover hover:shadow-[0_0_14px_rgb(94_246_255/.38),inset_0_0_0_1px_rgb(94_246_255/.25)] motion-safe:transition motion-safe:duration-150"
             id={record.id}
