@@ -23,6 +23,9 @@ const watchlist = (await getCollection("watchlist")).sort((a: Entry, b: Entry) =
             <h3 class="max-w-[16ch] text-[clamp(1.1rem,2.25vw,1.55rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)] group-hover:text-cyan group-hover:[text-shadow:0_0_8px_var(--color-cyan)]">
               {record.data.title}
             </h3>
+            <p class="text-sm tracking-[.12em] text-yellow uppercase">
+              {record.data.rating ? `Rating ${record.data.rating} / 10` : "Rating pending"}
+            </p>
             <q class="text-[.95rem] leading-snug text-paper/80">{record.body?.trim()}</q>
           </a>
         ))}
