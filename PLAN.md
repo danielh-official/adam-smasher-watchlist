@@ -14,9 +14,9 @@ The page has three regions:
 - An unofficial-fan-project disclaimer in the footer.
 
 The grid draws from a local typed `watchlist` array. It currently includes the four
-editorial categories in the data model—Full Borg Approved, Classified Guilty Pleasures,
-Mainstream Consumption, and Currently Monitoring—but the rendered MVP intentionally
-shows titles only. It does not display categories, ratings, summaries, filters, or
+editorial categories in the data model—Decent, Certified Smashers,
+Mainstream Consumption, and Monitoring—and the rendered MVP groups
+titles under category headings. It does not display ratings, summaries, filters, or
 record-detail pages.
 
 ## Implemented stack

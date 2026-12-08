@@ -1,8 +1,8 @@
 export type Category =
-  | "Full Borg Approved"
-  | "Classified Guilty Pleasures"
+  | "Decent"
+  | "Certified Smashers"
   | "Mainstream Consumption"
-  | "Currently Monitoring";
+  | "Monitoring";
 
 export type WatchRecord = {
   title: string;
@@ -17,10 +17,10 @@ export type WatchRecord = {
 };
 
 export const categories: Category[] = [
-  "Full Borg Approved",
-  "Classified Guilty Pleasures",
+  "Decent",
+  "Certified Smashers",
   "Mainstream Consumption",
-  "Currently Monitoring",
+  "Monitoring",
 ];
 
 export const watchlist: WatchRecord[] = [
@@ -36,7 +36,7 @@ export const watchlist: WatchRecord[] = [
     "Redline",
   ].map((title) => ({
     title,
-    category: "Full Borg Approved" as const,
+    category: "Decent" as const,
     status: "Completed" as const,
     rating: 9,
     review: "Approved for stress testing and repeat exposure.",
@@ -53,7 +53,7 @@ export const watchlist: WatchRecord[] = [
     "My Dress-Up Darling",
   ].map((title) => ({
     title,
-    category: "Classified Guilty Pleasures" as const,
+    category: "Certified Smashers" as const,
     status: "Completed" as const,
     rating: title === "Bocchi the Rock!" ? 10 : 8,
     classified: true,
@@ -88,7 +88,7 @@ export const watchlist: WatchRecord[] = [
     "Tokyo Revengers: War of the Three Titans Arc",
   ].map((title) => ({
     title,
-    category: "Currently Monitoring" as const,
+    category: "Monitoring" as const,
     status: "Monitoring" as const,
     rating: 0,
     review: "Surveillance active. Assessment pending.",
