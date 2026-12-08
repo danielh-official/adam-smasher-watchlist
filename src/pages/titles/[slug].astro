@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { categories, categoryOf } from "../../content.config";
 
 export async function getStaticPaths() {
   const watchlist = await getCollection("watchlist");
@@ -10,10 +11,10 @@ export async function getStaticPaths() {
 const { record } = Astro.props as { record: CollectionEntry<"watchlist"> };
 const { data } = record;
 const { Content } = await render(record);
-const monitoring = data.category === "Monitoring";
+const category = categoryOf(record.filePath);
 const fields: [string, string | number | undefined][] = [
-  ["Category", data.category],
-  ["Status", monitoring ? "Monitoring" : "Completed"],
+  ["Category", categories[category]],
+  ["Status", category === "monitoring" ? "Monitoring" : "Completed"],
   ["Rating", data.rating ? `${data.rating} / 10` : "Pending"],
   ["Format", data.format],
   ["Studio", data.studio],
@@ -33,7 +34,7 @@ const fields: [string, string | number | undefined][] = [
   <h1 class="flex flex-wrap items-center gap-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)]">
     {data.title}
     {data.favorite && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Favorite</span>}
-    {data.category === "Certified Smashers" && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Classified</span>}
+    {category === "certified-smashers" && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Classified</span>}
   </h1>
   <dl class="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
     {fields.filter(([, value]) => value !== undefined).map(([label, value]) => (
