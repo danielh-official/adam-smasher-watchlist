@@ -2,14 +2,14 @@
 @import "tailwindcss";
 
 @theme {
-    --color-void: #0f0e13;
-    --color-panel: #041615;
-    --color-line: #6d9686;
-    --color-paper: #fef9ed;
-    --color-muted: #95b5aa;
-    --color-red: #f46e77;
-    --color-yellow: #29ffff;
-    --color-cyan: #29ffff;
+    --color-void: #0a0a0f;
+    --color-panel: #1c0b0f;
+    --color-line: #8c3a3c;
+    --color-paper: #f2e9dc;
+    --color-muted: #c2605a;
+    --color-red: #ff5f56;
+    --color-yellow: #fcee0a;
+    --color-cyan: #5ef6ff;
     --font-display: Rajdhani, sans-serif;
 }
 
@@ -21,7 +21,7 @@
     body {
         min-width: 320px;
         overflow-x: hidden;
-        background: radial-gradient(ellipse at 50% 0, #194339 0, var(--color-void) 58rem);
+        background: radial-gradient(ellipse at 50% 0, #3a1014 0, var(--color-void) 58rem);
         color: var(--color-paper);
         font-family: Rajdhani, sans-serif;
     }
@@ -62,8 +62,8 @@
         min-height: calc(100vh - 12rem);
         margin: 0 auto 2rem;
         padding: 2.5rem;
-        border: 2px solid #809888;
-        background: #141b0b;
+        border: 2px solid var(--color-line);
+        background: #110a0d;
     }
     .watchlist-grid::before,
     .watchlist-grid::after {
@@ -71,7 +71,7 @@
         width: 11px;
         height: 11px;
         content: "";
-        border-color: #809888;
+        border-color: var(--color-red);
         pointer-events: none;
     }
     .watchlist-grid::before {
@@ -93,7 +93,7 @@
         width: min(92vw, 80rem);
         min-height: 5.5rem;
         margin: 2rem auto 0;
-        color: #c2ffff;
+        color: var(--color-red);
         font-family: var(--font-display);
     }
     .archive-header::after {
@@ -104,13 +104,13 @@
         display: flex;
         align-items: center;
         margin: 0;
-        border: 1px solid #6d9686;
-        background: #194339;
+        border: 1px solid var(--color-line);
+        background: var(--color-panel);
     }
     .archive-mark {
         justify-content: center;
         width: 20%;
-        color: var(--color-paper);
+        color: var(--color-yellow);
         font-size: clamp(1.6rem, 4vw, 3rem);
         font-weight: 700;
         letter-spacing: -.06em;
@@ -120,8 +120,8 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 1rem 2rem;
-        color: #c2ffff;
-        text-shadow: 0 0 16px var(--color-cyan);
+        color: var(--color-red);
+        text-shadow: 0 0 16px rgba(255, 95, 86, 0.6);
         font-size: clamp(.85rem, 2vw, 1.45rem);
         line-height: 1;
         text-transform: uppercase;
@@ -148,8 +148,8 @@
         height: 0.6rem;
         margin-right: 0.55rem;
         content: "";
-        background: var(--color-red);
-        box-shadow: 0 0 10px rgba(255, 77, 104, 0.75);
+        background: var(--color-yellow);
+        box-shadow: 0 0 10px rgba(252, 238, 10, 0.6);
         transform: rotate(45deg);
     }
 
@@ -171,38 +171,42 @@
     textarea,
     button {
         border-color: var(--color-line);
-        background: rgba(16, 19, 25, 0.82);
+        background: rgba(28, 11, 15, 0.82);
         clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
     }
     button:hover,
     button[aria-pressed="true"],
     button[aria-current="true"] {
-        border-color: var(--color-cyan);
+        border-color: var(--color-red);
         color: var(--color-void);
-        background: var(--color-cyan);
-        box-shadow: 4px 4px 0 var(--color-red);
+        background: var(--color-red);
+        box-shadow: 4px 4px 0 var(--color-cyan);
     }
     .watchlist-card {
         display: grid;
         min-height: 7.5rem;
         place-items: center;
         padding: 1rem;
-        border: 1px solid #6d9686;
-        background: #194339;
+        border: 1px solid var(--color-line);
+        background: var(--color-panel);
         text-align: center;
     }
     .watchlist-card:hover {
         border-color: var(--color-cyan);
-        background: #0d625f;
+        background: #0d2a2e;
         box-shadow:
-            0 0 14px rgba(41, 255, 255, 0.38),
-            inset 0 0 0 1px rgba(41, 255, 255, 0.25);
+            0 0 14px rgba(94, 246, 255, 0.38),
+            inset 0 0 0 1px rgba(94, 246, 255, 0.25);
+    }
+    .watchlist-card:hover .watchlist-title {
+        color: var(--color-cyan);
+        text-shadow: 0 0 8px var(--color-cyan);
     }
     .watchlist-title {
         margin: 0;
         max-width: 16ch;
-        color: var(--color-cyan);
-        text-shadow: 0 0 8px var(--color-cyan);
+        color: var(--color-red);
+        text-shadow: 0 0 8px rgba(255, 95, 86, 0.6);
         font-size: clamp(1.1rem, 2.25vw, 1.55rem);
         font-weight: 500;
         line-height: 1.15;
