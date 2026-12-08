@@ -4,7 +4,7 @@ format: "TV series"
 studio: "CloverWorks"
 year: 2022
 episodes: 12
-rating: 8
+rating: 7
 ---
 
 Detailed coverage of costume fabrication. Relevant to chassis maintenance.
