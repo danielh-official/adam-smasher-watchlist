@@ -4,7 +4,7 @@ format: "TV series"
 studio: "Wit Studio / CloverWorks"
 year: 2022
 episodes: 25
-rating: 8
+rating: 7
 ---
 
-Spy, assassin and telepath posing as a family. The assassin is the only competent one.
+Spy, assassin and telepath posing as a family. Assassin is strong but stupid. Spy is clever but stupid. Telepath is just a child. Techniques logged.

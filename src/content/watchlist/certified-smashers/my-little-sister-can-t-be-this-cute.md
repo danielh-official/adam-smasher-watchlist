@@ -7,4 +7,4 @@ episodes: 12
 rating: 6
 ---
 
-Family conflict over hidden hobbies. Purge this entry if anyone at Arasaka asks.
+Family conflict over hidden hobbies. Eliminate any who discover this entry.

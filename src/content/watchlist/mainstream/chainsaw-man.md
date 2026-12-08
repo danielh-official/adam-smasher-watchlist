@@ -7,4 +7,4 @@ episodes: 12
 rating: 9
 ---
 
-Man fuses with power tool, works for a government agency on poor terms. A cautionary tale about contracts.
+Man fuses with power tool, works for a government agency on poor terms. A cautionary tale about contracts. Chainsaw combat is visceral and entertaining. Considering new implants.

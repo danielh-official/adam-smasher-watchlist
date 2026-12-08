@@ -7,4 +7,4 @@ episodes: 24
 rating: 8
 ---
 
-Choreography efficient. Too much talking before the killing blow.
+Choreography efficient. Too much talking, however. Needs more killing. Sukuna is the highlight, and Shibuya Incident Arc delivers.

@@ -7,4 +7,4 @@ episodes: 12
 rating: 8
 ---
 
-Detailed coverage of costume fabrication. Relevant to chassis maintenance. That is the official reason.
+Detailed coverage of costume fabrication. Relevant to chassis maintenance.

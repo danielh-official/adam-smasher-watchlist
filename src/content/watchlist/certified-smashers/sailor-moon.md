@@ -7,4 +7,4 @@ episodes: 46
 rating: 7
 ---
 
-Transformation sequences take longer than the fights. Inefficient. Watched all of it.
+Transformation sequences take longer than the fights. Inefficient, but stylish nonetheless.
