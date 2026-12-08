@@ -13,19 +13,33 @@ const { title = "Adam Smasher's Watchlist" } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <header class="archive-header">
-      <p class="archive-location">
-        <span>Arasaka internal network</span>
-        <span class="archive-path">
+    <header class="mx-auto mt-4 flex min-h-18 w-[94vw] sm:mt-8 sm:min-h-22 sm:w-[min(92vw,80rem)]">
+      <p
+        class="flex flex-1 flex-col items-start justify-center gap-4 border border-line bg-panel px-4 py-3 text-[clamp(.85rem,2vw,1.45rem)] leading-none text-red uppercase [text-shadow:0_0_16px_rgb(255_95_86/.6)] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4"
+      >
+        <span class="text-[.72em] text-muted">Arasaka internal network</span>
+        <span class="grid gap-1.5 sm:text-right">
           Personal media archive / Adam Smasher
-          <small>System last accessed: <time datetime="2026-12-08T17:27-05:00">2026-12-08 17:27</time></small>
+          <small class="text-[.6em] tracking-[.08em] text-muted [text-shadow:none]">
+            System last accessed: <time datetime="2026-12-08T17:27-05:00">2026-12-08 17:27</time>
+          </small>
         </span>
       </p>
     </header>
-    <slot />
-    <div class="cursor" aria-hidden="true"></div>
+    <main
+      class="relative mx-auto mb-8 grid min-h-[calc(100vh-12rem)] w-[94vw] content-start gap-4 border-2 border-line bg-frame p-4 before:pointer-events-none before:absolute before:top-[.55rem] before:left-[.55rem] before:size-[11px] before:border-t-2 before:border-l-2 before:border-red after:pointer-events-none after:absolute after:right-[.55rem] after:bottom-[.55rem] after:size-[11px] after:border-r-2 after:border-b-2 after:border-red sm:w-[min(92vw,80rem)] sm:gap-10 sm:p-10"
+    >
+      <slot />
+    </main>
+    <!-- Square-outline cursor with a half-width bar, inverted against the page. -->
+    <div
+      class="pointer-events-none fixed top-0 left-0 z-[9999] -mt-4 -ml-4 hidden size-8 place-items-center border-4 border-cursor mix-blend-difference after:h-0.5 after:w-1/2 after:bg-cursor pointer-fine:grid"
+      aria-hidden="true"
+      data-cursor
+    >
+    </div>
     <script>
-      const cursor = document.querySelector<HTMLElement>(".cursor")!;
+      const cursor = document.querySelector<HTMLElement>("[data-cursor]")!;
       addEventListener("pointermove", (e) => {
         cursor.style.translate = `${e.clientX}px ${e.clientY}px`;
       });

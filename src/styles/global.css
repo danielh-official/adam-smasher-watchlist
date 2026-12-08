@@ -3,16 +3,20 @@
 
 @theme {
     --color-void: #0a0a0f;
+    --color-frame: #110a0d;
     --color-panel: #1c0b0f;
+    --color-panel-hover: #0d2a2e;
     --color-line: #8c3a3c;
     --color-paper: #f2e9dc;
     --color-muted: #c2605a;
     --color-red: #ff5f56;
     --color-yellow: #fcee0a;
     --color-cyan: #5ef6ff;
+    --color-cursor: #cffded;
     --font-display: Rajdhani, sans-serif;
 }
 
+/* Page-wide rules that have no element to hang utilities on. */
 @layer base {
     :root {
         color-scheme: dark;
@@ -23,8 +27,9 @@
         overflow-x: hidden;
         background: radial-gradient(ellipse at 50% 0, #3a1014 0, var(--color-void) 58rem);
         color: var(--color-paper);
-        font-family: Rajdhani, sans-serif;
+        font-family: var(--font-display);
     }
+    /* Scanlines. */
     body::before {
         position: fixed;
         inset: 0;
@@ -35,13 +40,6 @@
         background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 255, 255, 0.08) 3px 4px);
         mix-blend-mode: soft-light;
     }
-    button,
-    input {
-        font: inherit;
-    }
-    button {
-        cursor: pointer;
-    }
     ::selection {
         background: var(--color-cyan);
         color: var(--color-void);
@@ -50,313 +48,11 @@
         outline: 2px solid var(--color-cyan);
         outline-offset: 4px;
     }
-}
-
-@layer components {
-    .watchlist-grid {
-        position: relative;
-        display: grid;
-        gap: 2.5rem;
-        width: min(92vw, 80rem);
-        min-height: calc(100vh - 12rem);
-        margin: 0 auto 2rem;
-        padding: 2.5rem;
-        border: 2px solid var(--color-line);
-        background: #110a0d;
-    }
-    .watchlist-grid::before,
-    .watchlist-grid::after {
-        position: absolute;
-        width: 11px;
-        height: 11px;
-        content: "";
-        border-color: var(--color-red);
-        pointer-events: none;
-    }
-    .watchlist-grid::before {
-        top: 0.55rem;
-        left: 0.55rem;
-        border-top: 2px solid;
-        border-left: 2px solid;
-    }
-    .watchlist-grid::after {
-        right: 0.55rem;
-        bottom: 0.55rem;
-        border-right: 2px solid;
-        border-bottom: 2px solid;
-    }
-
-    .archive-header {
-        position: relative;
-        display: flex;
-        width: min(92vw, 80rem);
-        min-height: 5.5rem;
-        margin: 2rem auto 0;
-        color: var(--color-red);
-        font-family: var(--font-display);
-    }
-    .archive-header::after {
-        display: none;
-    }
-    .archive-location {
-        display: flex;
-        align-items: center;
-        margin: 0;
-        border: 1px solid var(--color-line);
-        background: var(--color-panel);
-    }
-    .archive-location {
-        flex: 1;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 1rem 2rem;
-        color: var(--color-red);
-        text-shadow: 0 0 16px rgba(255, 95, 86, 0.6);
-        font-size: clamp(.85rem, 2vw, 1.45rem);
-        line-height: 1;
-        text-transform: uppercase;
-    }
-    .archive-path {
-        display: grid;
-        gap: .4rem;
-        text-align: right;
-    }
-    .archive-path small {
-        color: var(--color-muted);
-        text-shadow: none;
-        font-size: .6em;
-        letter-spacing: .08em;
-    }
-    .watchlist-section {
-        display: grid;
-        gap: 1rem;
-        align-content: start;
-    }
-    .watchlist-heading {
-        margin: 0;
-        padding-bottom: .4rem;
-        border-bottom: 1px solid var(--color-line);
-        color: var(--color-yellow);
-        font-family: var(--font-display);
-        font-size: clamp(1rem, 1.8vw, 1.3rem);
-        font-weight: 700;
-        letter-spacing: .12em;
-        text-transform: uppercase;
-    }
-    .watchlist-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-        gap: 1.5rem;
-    }
-    .archive-location span:first-child {
-        color: var(--color-muted);
-        font-size: .72em;
-    }
-
-    .archive-footer {
-        position: relative;
-        max-width: 90rem;
-        margin: 0 auto;
-        padding: 1rem;
-        border-top-color: var(--color-line) !important;
-        color: var(--color-muted) !important;
-        font-size: 0.7rem !important;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-    .archive-footer::before {
-        display: inline-block;
-        width: 0.6rem;
-        height: 0.6rem;
-        margin-right: 0.55rem;
-        content: "";
-        background: var(--color-yellow);
-        box-shadow: 0 0 10px rgba(252, 238, 10, 0.6);
-        transform: rotate(45deg);
-    }
-
-    .watchlist-title {
-        font-family: var(--font-display);
-        font-stretch: condensed;
-        text-transform: uppercase;
-    }
-    dt,
-    label,
-    legend {
-        font-family: var(--font-display);
-        font-stretch: condensed;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-    }
-    input,
-    select,
-    textarea,
-    button {
-        border-color: var(--color-line);
-        background: rgba(28, 11, 15, 0.82);
-        clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-    }
-    button:hover,
-    button[aria-pressed="true"],
-    button[aria-current="true"] {
-        border-color: var(--color-red);
-        color: var(--color-void);
-        background: var(--color-red);
-        box-shadow: 4px 4px 0 var(--color-cyan);
-    }
-    .watchlist-card {
-        display: grid;
-        min-height: 7.5rem;
-        place-items: center;
-        padding: 1rem;
-        border: 1px solid var(--color-line);
-        background: var(--color-panel);
-        text-align: center;
-    }
-    .watchlist-card {
-        text-decoration: none;
-    }
-    .record {
-        align-content: start;
-        gap: 2rem;
-    }
-    .record-back {
-        justify-self: start;
-        color: var(--color-cyan);
-        font-family: var(--font-display);
-        letter-spacing: .12em;
-        text-decoration: none;
-        text-transform: uppercase;
-    }
-    .record-back:hover {
-        text-shadow: 0 0 8px var(--color-cyan);
-    }
-    .record-title {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 1rem;
-        max-width: none;
-        font-size: clamp(1.8rem, 4vw, 3rem);
-    }
-    .record-flag {
-        padding: .15rem .6rem;
-        border: 1px solid var(--color-yellow);
-        color: var(--color-yellow);
-        text-shadow: none;
-        font-size: .9rem;
-        letter-spacing: .12em;
-    }
-    .record-fields {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-        gap: 1rem;
-        margin: 0;
-    }
-    .record-fields div {
-        padding: .75rem 1rem;
-        border: 1px solid var(--color-line);
-        background: var(--color-panel);
-    }
-    .record-fields dt {
-        color: var(--color-muted);
-        font-size: .8rem;
-    }
-    .record-fields dd {
-        margin: .25rem 0 0;
-        color: var(--color-paper);
-        font-size: 1.3rem;
-    }
-    .record-review {
-        max-width: 65ch;
-        margin: 1rem 0 0;
-        color: var(--color-paper);
-        font-size: 1.15rem;
-        line-height: 1.5;
-    }
-    .watchlist-card:hover {
-        border-color: var(--color-cyan);
-        background: #0d2a2e;
-        box-shadow:
-            0 0 14px rgba(94, 246, 255, 0.38),
-            inset 0 0 0 1px rgba(94, 246, 255, 0.25);
-    }
-    .watchlist-card:hover .watchlist-title {
-        color: var(--color-cyan);
-        text-shadow: 0 0 8px var(--color-cyan);
-    }
-    .watchlist-title {
-        margin: 0;
-        max-width: 16ch;
-        color: var(--color-red);
-        text-shadow: 0 0 8px rgba(255, 95, 86, 0.6);
-        font-size: clamp(1.1rem, 2.25vw, 1.55rem);
-        font-weight: 500;
-        line-height: 1.15;
-        letter-spacing: .015em;
-    }
-}
-
-/* Square-outline cursor with a half-width bar, inverted against the page. */
-.cursor {
-    display: none;
-}
-@media (pointer: fine) {
-    html,
-    html * {
-        cursor: none !important;
-    }
-    .cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 9999;
-        display: grid;
-        place-items: center;
-        width: 2rem;
-        height: 2rem;
-        margin: -1rem 0 0 -1rem;
-        border: 4px solid #cffded;
-        mix-blend-mode: difference;
-        pointer-events: none;
-    }
-    .cursor::after {
-        width: 50%;
-        height: 2px;
-        content: "";
-        background: #cffded;
-    }
-}
-
-@media (max-width: 640px) {
-    .watchlist-grid {
-        gap: 1rem;
-        width: 94vw;
-        padding: 1rem;
-    }
-    .archive-header {
-        width: 94vw;
-        min-height: 4.5rem;
-        margin-top: 1rem;
-    }
-    .archive-location {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: .75rem 1rem;
-    }
-    .archive-path {
-        text-align: left;
-    }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    button,
-    .watchlist-card {
-        transition:
-            border-color 150ms ease,
-            background-color 150ms ease,
-            box-shadow 150ms ease,
-            color 150ms ease;
+    /* The custom cursor in BaseLayout replaces the native one on mouse/trackpad. */
+    @media (pointer: fine) {
+        html,
+        html * {
+            cursor: none !important;
+        }
     }
 }
