@@ -14,5 +14,12 @@ const { title = "Adam Smasher's Watchlist" } = Astro.props;
   </head>
   <body>
     <slot />
+    <div class="cursor" aria-hidden="true"></div>
+    <script>
+      const cursor = document.querySelector<HTMLElement>(".cursor")!;
+      addEventListener("pointermove", (e) => {
+        cursor.style.translate = `${e.clientX}px ${e.clientY}px`;
+      });
+    </script>
   </body>
 </html>

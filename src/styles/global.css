@@ -214,6 +214,37 @@
     }
 }
 
+/* Square-outline cursor with a half-width bar, inverted against the page. */
+.cursor {
+    display: none;
+}
+@media (pointer: fine) {
+    html,
+    html * {
+        cursor: none !important;
+    }
+    .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        margin: -1rem 0 0 -1rem;
+        border: 4px solid #cffded;
+        mix-blend-mode: difference;
+        pointer-events: none;
+    }
+    .cursor::after {
+        width: 50%;
+        height: 2px;
+        content: "";
+        background: #cffded;
+    }
+}
+
 @media (max-width: 640px) {
     .watchlist-grid {
         gap: 1rem;
