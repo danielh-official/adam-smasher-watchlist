@@ -4,8 +4,8 @@ import { glob } from "astro/loaders";
 // Category folders under src/content/watchlist/, mapped to their display
 // names. Key order is the order of the archive's sections.
 export const categories = {
-  decent: "Decent",
   "certified-smashers": "Certified Smashers",
+  decent: "Decent",
   mainstream: "Mainstream Consumption",
   monitoring: "Monitoring",
 } as const;
