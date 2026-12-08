@@ -1,27 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { categories, watchlist } from "../data/watchlist";
+import { categories, slugify, watchlist } from "../data/watchlist";
 ---
 
 <BaseLayout>
-  <header class="archive-header">
-    <p class="archive-location">
-      <span>Arasaka internal network</span>
-      <span class="archive-path">
-        Personal media archive / Adam Smasher
-        <small>System last accessed: <time datetime="2026-12-08T17:27-05:00">2026-12-08 17:27</time></small>
-      </span>
-    </p>
-  </header>
   <main class="watchlist-grid">
     {categories.map((category) => (
       <section class="watchlist-section" aria-label={category}>
         <h2 class="watchlist-heading">{category}</h2>
         <div class="watchlist-cards">
           {watchlist.filter((record) => record.category === category).map((record) => (
-            <article class="watchlist-card" aria-label={record.title}>
+            <a class="watchlist-card" href={`/titles/${slugify(record.title)}/`}>
               <h3 class="watchlist-title">{record.title}</h3>
-            </article>
+            </a>
           ))}
         </div>
       </section>

@@ -13,6 +13,15 @@ const { title = "Adam Smasher's Watchlist" } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
+    <header class="archive-header">
+      <p class="archive-location">
+        <span>Arasaka internal network</span>
+        <span class="archive-path">
+          Personal media archive / Adam Smasher
+          <small>System last accessed: <time datetime="2026-12-08T17:27-05:00">2026-12-08 17:27</time></small>
+        </span>
+      </p>
+    </header>
     <slot />
     <div class="cursor" aria-hidden="true"></div>
     <script>

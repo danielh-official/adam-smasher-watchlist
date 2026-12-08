@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { slugify, watchlist, type WatchRecord } from "../../data/watchlist";
+
+export function getStaticPaths() {
+  return watchlist.map((record) => ({ params: { slug: slugify(record.title) }, props: { record } }));
+}
+
+const { record } = Astro.props as { record: WatchRecord };
+const fields: [string, string | number | undefined][] = [
+  ["Category", record.category],
+  ["Status", record.status],
+  ["Rating", record.rating ? `${record.rating} / 10` : "Pending"],
+  ["Format", record.format],
+  ["Studio", record.studio],
+  ["Year", record.year],
+  ["Episodes", record.episodes],
+];
+---
+
+<BaseLayout title={`${record.title} | Adam Smasher's Watchlist`}>
+  <main class="watchlist-grid record">
+    <a class="record-back" href="/">&lt; Back to archive</a>
+    <h1 class="watchlist-title record-title">
+      {record.title}
+      {record.favorite && <span class="record-flag">Favorite</span>}
+      {record.classified && <span class="record-flag">Classified</span>}
+    </h1>
+    <dl class="record-fields">
+      {fields.filter(([, value]) => value !== undefined).map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <section>
+      <h2 class="watchlist-heading">Review</h2>
+      <p class="record-review">{record.review}</p>
+    </section>
+  </main>
+</BaseLayout>

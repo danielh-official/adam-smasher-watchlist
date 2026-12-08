@@ -213,6 +213,67 @@
         background: var(--color-panel);
         text-align: center;
     }
+    .watchlist-card {
+        text-decoration: none;
+    }
+    .record {
+        align-content: start;
+        gap: 2rem;
+    }
+    .record-back {
+        justify-self: start;
+        color: var(--color-cyan);
+        font-family: var(--font-display);
+        letter-spacing: .12em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+    .record-back:hover {
+        text-shadow: 0 0 8px var(--color-cyan);
+    }
+    .record-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        max-width: none;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+    .record-flag {
+        padding: .15rem .6rem;
+        border: 1px solid var(--color-yellow);
+        color: var(--color-yellow);
+        text-shadow: none;
+        font-size: .9rem;
+        letter-spacing: .12em;
+    }
+    .record-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        gap: 1rem;
+        margin: 0;
+    }
+    .record-fields div {
+        padding: .75rem 1rem;
+        border: 1px solid var(--color-line);
+        background: var(--color-panel);
+    }
+    .record-fields dt {
+        color: var(--color-muted);
+        font-size: .8rem;
+    }
+    .record-fields dd {
+        margin: .25rem 0 0;
+        color: var(--color-paper);
+        font-size: 1.3rem;
+    }
+    .record-review {
+        max-width: 65ch;
+        margin: 1rem 0 0;
+        color: var(--color-paper);
+        font-size: 1.15rem;
+        line-height: 1.5;
+    }
     .watchlist-card:hover {
         border-color: var(--color-cyan);
         background: #0d2a2e;
