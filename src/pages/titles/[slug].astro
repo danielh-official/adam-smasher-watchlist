@@ -31,12 +31,12 @@ const fields: [string, string | number | undefined][] = [
   >
     &lt; Back to archive
   </a>
-  <h1 class="flex flex-wrap items-center gap-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)]">
+  <h1 class="motion-safe:animate-fade-in motion-safe:[animation-delay:300ms] flex flex-wrap items-center gap-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)]">
     {data.title}
     {data.favorite && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Favorite</span>}
     {category === "certified-smashers" && <span class="border border-yellow px-2.5 py-0.5 text-sm tracking-[.12em] text-yellow [text-shadow:none]">Classified</span>}
   </h1>
-  <dl class="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
+  <dl class="motion-safe:animate-fade-in motion-safe:[animation-delay:450ms] grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
     {fields.filter(([, value]) => value !== undefined).map(([label, value]) => (
       <div class="border border-line bg-panel px-4 py-3">
         <dt class="text-[.8rem] tracking-[.12em] text-muted uppercase">{label}</dt>
@@ -44,7 +44,7 @@ const fields: [string, string | number | undefined][] = [
       </div>
     ))}
   </dl>
-  <section>
+  <section class="motion-safe:animate-fade-in motion-safe:[animation-delay:600ms]">
     <h2 class="border-b border-line pb-1.5 text-[clamp(1rem,1.8vw,1.3rem)] font-bold tracking-[.12em] text-yellow uppercase">
       Review
     </h2>

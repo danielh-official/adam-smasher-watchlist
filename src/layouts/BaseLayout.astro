@@ -13,7 +13,7 @@ const { title = "Adam Smasher's Watchlist" } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <header class="mx-auto mt-4 flex min-h-18 w-[94vw] sm:mt-8 sm:min-h-22 sm:w-[min(92vw,80rem)]">
+    <header class="mx-auto mt-4 flex motion-safe:animate-fade-in min-h-18 w-[94vw] sm:mt-8 sm:min-h-22 sm:w-[min(92vw,80rem)]">
       <p
         class="flex flex-1 flex-col items-start justify-center gap-4 border border-line bg-panel px-4 py-3 text-[clamp(.85rem,2vw,1.45rem)] leading-none text-red uppercase [text-shadow:0_0_16px_rgb(255_95_86/.6)] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4"
       >
@@ -27,7 +27,7 @@ const { title = "Adam Smasher's Watchlist" } = Astro.props;
       </p>
     </header>
     <main
-      class="relative mx-auto mb-8 grid min-h-[calc(100vh-12rem)] w-[94vw] content-start gap-4 border-2 border-line bg-frame p-4 before:pointer-events-none before:absolute before:top-[.55rem] before:left-[.55rem] before:size-[11px] before:border-t-2 before:border-l-2 before:border-red after:pointer-events-none after:absolute after:right-[.55rem] after:bottom-[.55rem] after:size-[11px] after:border-r-2 after:border-b-2 after:border-red sm:w-[min(92vw,80rem)] sm:gap-10 sm:p-10"
+      class="relative mx-auto mb-8 grid motion-safe:animate-fade-in motion-safe:[animation-delay:150ms] min-h-[calc(100vh-12rem)] w-[94vw] content-start gap-4 border-2 border-line bg-frame p-4 before:pointer-events-none before:absolute before:top-[.55rem] before:left-[.55rem] before:size-[11px] before:border-t-2 before:border-l-2 before:border-red after:pointer-events-none after:absolute after:right-[.55rem] after:bottom-[.55rem] after:size-[11px] after:border-r-2 after:border-b-2 after:border-red sm:w-[min(92vw,80rem)] sm:gap-10 sm:p-10"
     >
       <slot />
     </main>
