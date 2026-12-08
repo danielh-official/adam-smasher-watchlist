@@ -12,7 +12,8 @@ import { categories, slugify, watchlist } from "../data/watchlist";
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-6">
         {watchlist.filter((record) => record.category === category).map((record) => (
           <a
-            class="group grid min-h-30 place-items-center border border-line bg-panel p-4 text-center hover:border-cyan hover:bg-panel-hover hover:shadow-[0_0_14px_rgb(94_246_255/.38),inset_0_0_0_1px_rgb(94_246_255/.25)] motion-safe:transition motion-safe:duration-150"
+            class="group grid min-h-30 scroll-mt-8 place-items-center border border-line bg-panel p-4 text-center hover:border-cyan hover:bg-panel-hover hover:shadow-[0_0_14px_rgb(94_246_255/.38),inset_0_0_0_1px_rgb(94_246_255/.25)] motion-safe:transition motion-safe:duration-150"
+            id={slugify(record.title)}
             href={`/titles/${slugify(record.title)}/`}
           >
             <h3 class="max-w-[16ch] text-[clamp(1.1rem,2.25vw,1.55rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)] group-hover:text-cyan group-hover:[text-shadow:0_0_8px_var(--color-cyan)]">
@@ -24,3 +25,16 @@ import { categories, slugify, watchlist } from "../data/watchlist";
     </section>
   ))}
 </BaseLayout>
+
+<script>
+  // Remember where the archive was scrolled to when a title is opened, and
+  // return there when the detail page's back link asks for it.
+  const restore = sessionStorage.getItem("archiveRestore");
+  sessionStorage.removeItem("archiveRestore");
+  sessionStorage.removeItem("archiveScroll"); // stale once the archive is showing again
+  if (restore) scrollTo(0, Number(restore));
+
+  for (const card of document.querySelectorAll("a[href^='/titles/']")) {
+    card.addEventListener("click", () => sessionStorage.setItem("archiveScroll", String(scrollY)));
+  }
+</script>

@@ -19,7 +19,11 @@ const fields: [string, string | number | undefined][] = [
 ---
 
 <BaseLayout title={`${record.title} | Adam Smasher's Watchlist`}>
-  <a class="justify-self-start tracking-[.12em] text-cyan uppercase hover:[text-shadow:0_0_8px_var(--color-cyan)]" href="/">
+  <a
+    class="justify-self-start tracking-[.12em] text-cyan uppercase hover:[text-shadow:0_0_8px_var(--color-cyan)]"
+    href={`/#${slugify(record.title)}`}
+    data-back
+  >
     &lt; Back to archive
   </a>
   <h1 class="flex flex-wrap items-center gap-4 text-[clamp(1.8rem,4vw,3rem)] leading-[1.15] font-medium tracking-[.015em] text-red uppercase [text-shadow:0_0_8px_rgb(255_95_86/.6)]">
@@ -42,3 +46,15 @@ const fields: [string, string | number | undefined][] = [
     <p class="mt-4 max-w-[65ch] text-[1.15rem] leading-normal text-paper">{record.review}</p>
   </section>
 </BaseLayout>
+
+<script>
+  // Without JS the link jumps to this title's card on the archive. With JS,
+  // if we came from the archive, go back to its exact scroll position instead.
+  // Both are forward navigations, so browser history isn't rewound.
+  const back = document.querySelector<HTMLAnchorElement>("[data-back]")!;
+  const scroll = sessionStorage.getItem("archiveScroll");
+  if (scroll) {
+    back.href = "/";
+    back.addEventListener("click", () => sessionStorage.setItem("archiveRestore", scroll));
+  }
+</script>
